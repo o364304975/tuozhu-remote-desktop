@@ -1,0 +1,10 @@
+{
+  "name": "BambuTUTK",
+  "version": "0.0.1",
+  "license": "AGPL-3.0",
+  "description": "Experimental standalone TUTK cloud snapshot transport; desktop plugins are not required at runtime.",
+  "build": {
+    "flags": "-std=gnu++17",
+    "includeDir": "../../include"
+  }
+}

@@ -1,0 +1,42 @@
+.pio
+.pio-core
+# Release bundles are built by tools/package_release.py and uploaded as
+# GitHub Release assets, not committed.
+/dist/
+.vscode
+.claude
+codex/
+.cache
+__pycache__/
+# pioarduino creates this Arduino component stub during dependency setup.
+/src/idf_component.yml
+*.o
+*.obj
+*.elf
+/firmware/
+*.map
+tools/pushall/*
+
+# PyInstaller leftovers from tools/companion/build_exe.bat. The shipped exe is
+# committed at tools/BambuHelper-CompanionTool.exe; these are the intermediates.
+tools/build/
+tools/dist/
+tools/__pycache__/
+tools/BambuHelper-CompanionTool.spec
+tools/companion/build/
+tools/companion/dist/
+tools/companion/__pycache__/
+tools/companion/*.spec
+
+# Diagnostic captures land next to wherever the tool was run.
+pushall_dump.json
+ams_dump.json
+diagnostic_log.txt
+*.bak-*
+CLAUDE.md
+VLW_FONTS_PARKED.md
+anycubic-support-plans.md
+
+# Vendor esp32s3 libs folder — 212 MB, copied locally during JC3248W535
+# driver work. Not needed for the build; kept outside the repo.
+lib/arduino_esp32s3_libs_vendor/

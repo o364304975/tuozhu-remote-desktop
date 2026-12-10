@@ -1,0 +1,24 @@
+#ifndef WEB_SERVER_H
+#define WEB_SERVER_H
+
+#if defined(BOARD_IS_WS_P4_7B)
+#include "p4_ui_state.h"
+void p4WebInitialize(const P4UiSettings& settings);
+#endif
+
+#include <HTTP_Method.h>
+void onG(const char* uri, HTTPMethod method, void (*handler)());
+void initWebServer();
+void handleWebServer();
+
+#ifdef ENABLE_OTA_AUTO
+bool        isOtaAutoInProgress();
+int         getOtaAutoProgress();
+const char* getOtaAutoStatus();
+#else
+inline bool        isOtaAutoInProgress() { return false; }
+inline int         getOtaAutoProgress()  { return 0; }
+inline const char* getOtaAutoStatus()    { return ""; }
+#endif
+
+#endif // WEB_SERVER_H
