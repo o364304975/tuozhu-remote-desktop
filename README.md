@@ -4,6 +4,7 @@
 1024 × 600 原生 DSI 屏，看打印进度、AMS 耗材、四温区与云端实景，支持简体中文 / English。
 
 当前版本 **0.1**。设备在联网后会自己到本仓库的 Releases 检查新版本，门户里一键升级。
+固件下载：[Releases · 0.1](https://github.com/o364304975/XIYUANBambu/releases/tag/0.1)。
 
 > 本项目基于 [kuaner/BambuHelper](https://github.com/kuaner/BambuHelper) 的 P4 分支演进，
 > 保留上游 MIT 许可与署名（见 `LICENSE`）。
