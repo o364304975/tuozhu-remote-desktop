@@ -27,8 +27,6 @@ import shutil
 import sys
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUILD_DIR = os.path.join(PROJECT_DIR, ".pio", "build")
-CONFIG_H = os.path.join(PROJECT_DIR, "include", "config.h")
 ASSET_PREFIX = "XIYUANBambu"
 
 DEFAULT_ENVS = [
@@ -39,12 +37,12 @@ DEFAULT_ENVS = [
 ]
 
 
-def firmware_version() -> str:
-    with open(CONFIG_H, encoding="utf-8") as fh:
+def firmware_version(config_h: str) -> str:
+    with open(config_h, encoding="utf-8") as fh:
         text = fh.read()
     m = re.search(r'^#define\s+FW_VERSION\s+"([^"]+)"', text, re.MULTILINE)
     if not m:
-        sys.exit("FW_VERSION not found in include/config.h")
+        sys.exit(f"FW_VERSION not found in {config_h}")
     return m.group(1)
 
 
@@ -59,16 +57,20 @@ def sha256(path: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--envs", nargs="*", default=DEFAULT_ENVS)
+    ap.add_argument("--project", default=PROJECT_DIR,
+                    help="PlatformIO project holding .pio/build (default: this repo)")
     ap.add_argument("--out", default=None, help="output dir (default dist/<ver>)")
     args = ap.parse_args()
 
-    version = firmware_version()
+    project = os.path.abspath(args.project)
+    build_dir = os.path.join(project, ".pio", "build")
+    version = firmware_version(os.path.join(project, "include", "config.h"))
     out_dir = args.out or os.path.join(PROJECT_DIR, "dist", version)
     os.makedirs(out_dir, exist_ok=True)
 
     assets, sums = [], []
     for env in args.envs:
-        env_dir = os.path.join(BUILD_DIR, env)
+        env_dir = os.path.join(build_dir, env)
         src_ota = os.path.join(env_dir, "firmware.bin")
         src_full = os.path.join(env_dir, "firmware.factory.bin")
         if not os.path.exists(src_ota):

@@ -375,6 +375,9 @@ function renderBoardCard(boardId) {
   const info = BOARDS[boardId];
 
   const img = document.getElementById('board-img');
+  // Board photos are optional: hide the slot instead of showing a broken image.
+  img.onerror = () => { img.hidden = true; };
+  img.onload = () => { img.hidden = false; };
   img.src = `img/boards/${boardId}.jpg`;
   img.alt = info.name;
 

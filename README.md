@@ -3,10 +3,10 @@
 面向 **Waveshare ESP32-P4-WIFI6-Touch-LCD-7B** 的 Bambu Lab 打印机触控看板固件。
 1024 × 600 原生 DSI 屏，看打印进度、AMS 耗材、四温区与云端实景，支持简体中文 / English。
 
-当前版本 **V0.1**。设备在联网后会自己到本仓库的 Releases 检查新版本，门户里一键升级。
+当前版本 **0.1**。设备在联网后会自己到本仓库的 Releases 检查新版本，门户里一键升级。
 
 > 本项目基于 [kuaner/BambuHelper](https://github.com/kuaner/BambuHelper) 的 P4 分支演进，
-> 保留上游 MIT 许可与署名（见 `LICENSE`、`docs/README-bambuhelper-original.md`）。
+> 保留上游 MIT 许可与署名（见 `LICENSE`）。
 > 看板只做**状态显示**：不切片、不控制打印、不提供摄像头直播。
 
 ## 支持范围
@@ -58,7 +58,7 @@
 
 ```bash
 esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
-  XIYUANBambu-ws_p4_lcd_7b_rev1_camera-V0.1-full.bin
+  XIYUANBambu-ws_p4_lcd_7b_rev1_camera-0.1-full.bin
 ```
 
 已在使用旧固件的板子不必整片重刷，直接走 OTA（见下一节）即可，设置全部保留。
@@ -82,7 +82,7 @@ esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
 不占用 API 配额、不在设备上解析 JSON。发现新版时：
 
 - 首页右上**齿轮亮一个橙点**
-- 设置页底部显示 `可升级 V0.2`（无新版时显示 `看板固件 V0.1`）
+- 设置页底部显示 `可升级 V0.2`（无新版时显示 `看板固件 0.1`）
 
 **手动**：门户 `固件更新 → 手动更新` 上传 `-ota.bin`，或 `Boot other slot` 回滚到上一个槽。
 
@@ -122,10 +122,9 @@ docs/          P4 硬件、装机、运行时序与相机研究笔记
 
 ## 版本历史
 
-- **V0.1** — 首个公开版本：P4 全页看板、九宫格喷嘴、AMS 3H 一页九盘、云端实景页、
+- **0.1** — 首个公开版本：P4 全页看板、九宫格喷嘴、AMS 3H 一页九盘、云端实景页、
   设备页账号设备列表、GitHub Release 自动更新。
 
 ## 许可
 
-MIT，见 `LICENSE`（上游版权归 Rafał Stolarek）。上游说明存档于
-`docs/README-bambuhelper-original.md`。
+MIT，见 `LICENSE`（上游版权归 Rafał Stolarek）。
