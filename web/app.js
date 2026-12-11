@@ -1982,7 +1982,7 @@ function _applyUpdateInfo(d){
     _autoOtaUrl=d.url; link.href=d.url; link.style.display='inline-block';
     installBtn.style.display='inline-block'; installBtn.disabled=false; installBtn.textContent='Install update';
   } else {
-    link.href='https://github.com/'+'o364304975/XIYUANBambu'+'/releases/tag/'+encodeURIComponent(latest);
+    link.href='https://github.com/'+'o364304975/tuozhu-remote-desktop'+'/releases/tag/'+encodeURIComponent(latest);
     link.style.display='inline-block';
     installBtn.style.display='none';
   }
@@ -2015,12 +2015,12 @@ function _pollDeviceUpdate(){
 // device-side checker, or if the endpoint is unreachable.
 function _browserUpdateCheck(){
   var res=document.getElementById('updateResult');
-  fetch('https://github.com/o364304975/XIYUANBambu/releases/latest')
+  fetch('https://github.com/o364304975/tuozhu-remote-desktop/releases/latest')
     .then(function(r){ var loc=r.url||''; var m=loc.match(/\/releases\/tag\/([^\/?#]+)/); return m?decodeURIComponent(m[1]):null; })
     .then(function(tag){
       if (!tag) throw new Error('no release found');
       _applyUpdateInfo({current:DEV.fw, latest:tag, available:_isNewer(tag,DEV.fw),
-                        url:'https://github.com/o364304975/XIYUANBambu/releases/download/'+encodeURIComponent(tag)+'/XIYUANBambu-'+DEV.board+'-'+tag+'-ota.bin'});
+                        url:'https://github.com/o364304975/tuozhu-remote-desktop/releases/download/'+encodeURIComponent(tag)+'/TuozhuRD-'+DEV.board+'-'+tag+'-ota.bin'});
     })
     .catch(function(e){ res.style.color='var(--danger)'; res.textContent='Check failed: '+e.message; });
 }

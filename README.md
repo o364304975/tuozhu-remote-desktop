@@ -1,10 +1,10 @@
-# 拓竹远程桌面（XIYUANBambu）
+# 拓竹远程桌面（TuozhuRD）
 
 面向 **Waveshare ESP32-P4-WIFI6-Touch-LCD-7B** 的 Bambu Lab 打印机触控看板固件。
 1024 × 600 原生 DSI 屏，看打印进度、AMS 耗材、四温区与云端实景，支持简体中文 / English。
 
 当前版本 **0.1**。设备在联网后会自己到本仓库的 Releases 检查新版本，门户里一键升级。
-固件下载：[Releases · 0.1](https://github.com/o364304975/XIYUANBambu/releases/tag/0.1)。
+固件下载：[Releases · 0.1](https://github.com/o364304975/tuozhu-remote-desktop/releases/tag/0.1)。
 
 > 本项目基于 [kuaner/BambuHelper](https://github.com/kuaner/BambuHelper) 的 P4 分支演进，
 > 保留上游 MIT 许可与署名（见 `LICENSE`）。
@@ -59,7 +59,7 @@
 
 ```bash
 esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
-  XIYUANBambu-ws_p4_lcd_7b_rev1_camera-0.1-full.bin
+  TuozhuRD-ws_p4_lcd_7b_rev1_camera-0.1-full.bin
 ```
 
 已在使用旧固件的板子不必整片重刷，直接走 OTA（见下一节）即可，设置全部保留。
@@ -98,7 +98,7 @@ esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
 
 ```
 tag     0.2
-asset   XIYUANBambu-<BOARD_VARIANT>-0.2-ota.bin
+asset   TuozhuRD-<BOARD_VARIANT>-0.2-ota.bin
 ```
 
 - `-ota.bin` = 应用镜像（`firmware.bin`），HTTPUpdate 直接写进空闲 OTA 槽

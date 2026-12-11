@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build the V<ver> release bundle for XIYUANBambu.
+"""Build the V<ver> release bundle for TuozhuRD (拓竹远程桌面).
 
 Reads FW_VERSION from include/config.h, then for each P4 variant copies the two
 images PlatformIO already produced:
 
-    firmware.bin          -> XIYUANBambu-<env>-<ver>-ota.bin
+    firmware.bin          -> TuozhuRD-<env>-<ver>-ota.bin
                              (app image; what HTTPUpdate writes into the idle
                              OTA slot, and what the device downloads itself)
-    firmware.factory.bin  -> XIYUANBambu-<env>-<ver>-full.bin
+    firmware.factory.bin  -> TuozhuRD-<env>-<ver>-full.bin
                              (bootloader + partition table + app; the image for
                              a first USB flash on a blank board)
 
@@ -27,7 +27,7 @@ import shutil
 import sys
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_PREFIX = "XIYUANBambu"
+ASSET_PREFIX = "TuozhuRD"
 
 DEFAULT_ENVS = [
     "ws_p4_lcd_7b",

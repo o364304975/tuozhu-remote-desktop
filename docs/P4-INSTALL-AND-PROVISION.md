@@ -10,15 +10,15 @@ Rev3.0 样片不要自行按 Rev3.1 处理。可先按下一节读取芯片信�
 这两种构建都带实验性的云端实景功能，板型必须匹配。
 
 有 GitHub CLI 的 macOS 可用以下命令下载最新 Release；也可从
-[项目 Releases](https://github.com/o364304975/XIYUANBambu/releases) 手动下载同名文件与
+[项目 Releases](https://github.com/o364304975/tuozhu-remote-desktop/releases) 手动下载同名文件与
 `SHA256SUMS`。需要指定旧版时，将 `P4_TAG` 改为该 Release 的 tag。
 
 ```sh
-REPO=o364304975/XIYUANBambu
+REPO=o364304975/tuozhu-remote-desktop
 P4_TAG="$(gh release view --repo "$REPO" --json tagName --jq .tagName)"
 P4_BOARD=ws_p4_lcd_7b_rev1_camera  # 按实际芯片改为另一项
 P4_RELEASE_DIR=".cache/p4-release-guide/$P4_TAG"
-P4_IMAGE="XIYUANBambu-${P4_BOARD}-${P4_TAG}-full.bin"
+P4_IMAGE="TuozhuRD-${P4_BOARD}-${P4_TAG}-full.bin"
 mkdir -p "$P4_RELEASE_DIR"
 gh release download "$P4_TAG" --repo "$REPO" \
   --pattern "$P4_IMAGE" --pattern SHA256SUMS --dir "$P4_RELEASE_DIR" --skip-existing
