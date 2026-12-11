@@ -1,5 +1,5 @@
 // =============================================================================
-//  web_pages.h - PROGMEM string literals for the BambuHelper web UI.
+//  web_pages.h - PROGMEM string literals for the Bambu RD web UI.
 //
 //  *** This header is included by EXACTLY ONE translation unit ***
 //  (src/web_template.cpp). The `static const char[] PROGMEM` storage class
@@ -36,7 +36,7 @@
 static const char PAGE_AP_HTML[] PROGMEM = R"rawliteral(
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>BambuHelper Setup</title>
+<title>拓竹远程桌面 配网</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0D1117;color:#E6EDF3;padding:16px;max-width:420px;margin:0 auto}
@@ -54,7 +54,7 @@ select{width:100%;padding:8px 10px;border:1px solid #30363D;border-radius:6px;ba
 .btn:hover{background:#2EA043}
 </style>
 </head><body>
-<h1>BambuHelper</h1>
+<h1>拓竹远程桌面</h1>
 <p class="sub">Initial Setup</p>
 <div class="card" id="fail" hidden style="border-color:#F85149">
   <h2 style="color:#F85149" id="failT"></h2>
@@ -105,12 +105,12 @@ function saveWifi(){
 fetch('/wifi/diag').then(function(r){return r.json();}).then(function(d){  if(!d||d.kind==='none')return;
   var q='"'+d.ssid+'"',db=d.rssi?' ('+d.rssi+' dBm)':'',t,m;
   var H={
-    not_found:['Network not found','Could not find '+q+'. Check the name. BambuHelper needs a 2.4 GHz network: 5 GHz-only networks and phone hotspots without "Maximize Compatibility" are invisible to it.'],
+    not_found:['Network not found','Could not find '+q+'. Check the name. Bambu RD needs a 2.4 GHz network: 5 GHz-only networks and phone hotspots without "Maximize Compatibility" are invisible to it.'],
     name_mismatch:['Network name mismatch','Could not find '+q+', but "'+d.near+'" is nearby. Names are case-sensitive - the field below now holds the name as seen.'],
     weak:['Signal too weak',q+' was found, but the signal is too weak'+db+' to stay connected. Move the device closer to the router or an access point.'],
     pass_short:['Password too short','The saved password for '+q+' is shorter than 8 characters, which WPA2 does not accept. Re-enter it below.'],
     bad_pass:['Wrong password?',q+db+' rejected the connection. The password is most likely wrong - re-enter it below.'],
-    enterprise:['Unsupported network',q+' uses WPA2-Enterprise (user name + password login), which BambuHelper does not support. Use a WPA2/WPA3 Personal network.'],
+    enterprise:['Unsupported network',q+' uses WPA2-Enterprise (user name + password login), which Bambu RD does not support. Use a WPA2/WPA3 Personal network.'],
     no_ip:['No IP address',q+db+' accepted the connection, but the router never assigned an IP address. Check its DHCP server or MAC filter.'],
     other:['Could not connect','Could not connect to '+q+db+'.']
   }[d.kind];
@@ -162,7 +162,7 @@ static const char PAGE_HTML_1[] PROGMEM = R"rawliteral(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BambuHelper</title>
+<title>拓竹远程桌面</title>
 <link rel="stylesheet" href="/app.css?v=%CSSVER%">
 <script>
 /* Apply theme before first paint to avoid dark-flash:
@@ -180,7 +180,7 @@ static const char PAGE_HTML_1[] PROGMEM = R"rawliteral(
   </button>
   <div class="brand">
     <div class="mark">B</div>
-    <span>BambuHelper</span>
+    <span>拓竹远程桌面</span>
     <span class="version-pill">%FW_VER%</span>
   </div>
   <div class="section-title" id="sectionTitle">Printer Settings</div>
@@ -213,7 +213,7 @@ static const char PAGE_HTML_1[] PROGMEM = R"rawliteral(
   <h4>Support</h4>
   <button class="nav-item" type="button" data-section="diag"><span>Diagnostics</span></button>
   <div class="sidebar-footer">
-    <div>BambuHelper</div>
+    <div>拓竹远程桌面</div>
     <div style="margin-top:2px">%BOARD% &middot; %FW_VER%</div>
   </div>
 </aside>
@@ -1296,7 +1296,7 @@ R"rawliteral(
       <button type="button" id="tab-manual-btn" aria-pressed="false" onclick="switchFwTab('manual')">Manual update</button>
     </div>
     <div id="fw-tab-auto">
-      <p class="small text-dim" style="margin-bottom:var(--sp-3)">Check for and install BambuHelper display device firmware updates directly from GitHub.</p>
+      <p class="small text-dim" style="margin-bottom:var(--sp-3)">Check for and install Bambu RD display device firmware updates directly from GitHub.</p>
       <div class="hstack" style="margin-bottom:var(--sp-3);gap:var(--sp-3);flex-wrap:wrap">
         <button type="button" class="btn btn-ghost" onclick="checkForUpdates()">Check for Updates</button>
         <span id="updateResult" class="small text-dim" role="status" aria-live="polite"></span>
@@ -1322,11 +1322,11 @@ R"rawliteral(
       </div>
     </div>
     <div id="fw-tab-manual" style="display:none">
-      <p class="small text-dim" style="margin-bottom:var(--sp-3)">Upload a .bin file to update BambuHelper display device firmware. Settings are preserved. Device restarts automatically.</p>
+      <p class="small text-dim" style="margin-bottom:var(--sp-3)">Upload a .bin file to update Bambu RD display device firmware. Settings are preserved. Device restarts automatically.</p>
 )rawliteral"
 #else
 R"rawliteral(
-    <p class="small text-dim" style="margin-bottom:var(--sp-3)">Upload a .bin file to update BambuHelper display device firmware. Settings are preserved. Device restarts automatically.</p>
+    <p class="small text-dim" style="margin-bottom:var(--sp-3)">Upload a .bin file to update Bambu RD display device firmware. Settings are preserved. Device restarts automatically.</p>
 )rawliteral"
 #endif
 R"rawliteral(

@@ -1,4 +1,4 @@
-# XIYUANBambu
+# 拓竹远程桌面（XIYUANBambu）
 
 面向 **Waveshare ESP32-P4-WIFI6-Touch-LCD-7B** 的 Bambu Lab 打印机触控看板固件。
 1024 × 600 原生 DSI 屏，看打印进度、AMS 耗材、四温区与云端实景，支持简体中文 / English。
@@ -68,7 +68,7 @@ esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
 
 板子上电后若没有可用 WiFi 凭据，会自己开热点：
 
-- 热点 `BambuHelper-XXXX`，密码 `bambu1234`，门户地址 `http://192.168.4.1`
+- 热点 `BambuRD-XXXX`，密码 `bambu1234`，门户地址 `http://192.168.4.1`
 - 手机连上后（或扫设备设置页的二维码）选 SSID、填密码 → **Save WiFi & Restart**
 - 连上路由器后，用新 IP 打开完整设置页 → **Account access** 登录拓竹账号（密码 / 邮箱验证码 / 粘 token），
   或者走**局域网模式**：打印机屏幕读 Access Code，门户填序列号 + 码即可，不需要账号。
@@ -83,22 +83,22 @@ esptool.py --chip esp32p4 -p COM5 -b 460800 write_flash 0x0 \
 不占用 API 配额、不在设备上解析 JSON。发现新版时：
 
 - 首页右上**齿轮亮一个橙点**
-- 设置页底部显示 `可升级 V0.2`（无新版时显示 `看板固件 0.1`）
+- 设置页底部显示 `可升级 0.2`（无新版时显示 `看板固件 0.1`）
 
 **手动**：门户 `固件更新 → 手动更新` 上传 `-ota.bin`，或 `Boot other slot` 回滚到上一个槽。
 
-## 发版流程（发布 V0.2 时照做）
+## 发版流程（发布 0.2 时照做）
 
-1. 改 `include/config.h` 里的 `FW_VERSION`，例如 `"V0.2"`。
+1. 改 `include/config.h` 里的 `FW_VERSION`，例如 `"0.2"`。
 2. 编四个变体：`pio run -e ws_p4_lcd_7b -e ws_p4_lcd_7b_rev1 -e ws_p4_lcd_7b_rev1_camera -e ws_p4_lcd_7b_camera`
-3. 打包：`python tools/package_release.py` → `dist/V0.2/` 里是 8 个 bin + `manifest.json` + `SHA256SUMS`。
-4. 在 GitHub 建 Release，**tag 必须是 `V0.2`**，把 `dist/V0.2/` 里的文件全部上传为 asset。
+3. 打包：`python tools/package_release.py` → `dist/0.2/` 里是 8 个 bin + `manifest.json` + `SHA256SUMS`。
+4. 在 GitHub 建 Release，**tag 必须是 `0.2`**，把 `dist/0.2/` 里的文件全部上传为 asset。
 
 设备按下面的契约拼下载地址，所以**命名不能改**：
 
 ```
-tag     V0.2
-asset   XIYUANBambu-<BOARD_VARIANT>-V0.2-ota.bin
+tag     0.2
+asset   XIYUANBambu-<BOARD_VARIANT>-0.2-ota.bin
 ```
 
 - `-ota.bin` = 应用镜像（`firmware.bin`），HTTPUpdate 直接写进空闲 OTA 槽

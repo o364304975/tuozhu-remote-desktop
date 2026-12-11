@@ -97,9 +97,20 @@
 #define BAMBU_CLOUD_KEEPALIVE       30      // cloud: longer than LAN to tolerate internet jitter
 
 // =============================================================================
+//  Product name
+// =============================================================================
+// The branded name the owner asked for. Panels that only ship a bitmap font
+// (CYD, S3, ...) get the ASCII form; the UTF-8 one is used where a CJK glyph
+// atlas exists (the P4 dashboard) and on the web portal.
+#define FW_PRODUCT_CN       "拓竹远程桌面"
+#define FW_PRODUCT_EN       "Bambu RD"
+
+// =============================================================================
 //  WiFi
 // =============================================================================
-#define WIFI_AP_PREFIX      "BambuHelper-"
+// SSID stays ASCII: phones vary in how they render a UTF-8 SSID in the picker,
+// and the provisioning page may ask the user to retype it.
+#define WIFI_AP_PREFIX      "BambuRD-"
 #define WIFI_AP_PASSWORD    "bambu1234"
 #define WIFI_CONNECT_TIMEOUT 15000  // 15s STA connect timeout
 #define WIFI_RECONNECT_TIMEOUT 60000 // 60s before re-entering AP mode

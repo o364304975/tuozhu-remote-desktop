@@ -337,7 +337,7 @@ static void setErrorFrom(const CloudResponse& r, const char* fallback) {
     // wrong way (#206).
     Serial.printf("CLOUD: request blocked at the edge, HTTP %d\n", r.status);
     fail("Bambu's servers blocked this request. Wait a few minutes and try again; "
-         "if it keeps happening, update BambuHelper.");
+         "if it keeps happening, update the firmware.");
   } else {
     fail(fallback);
   }

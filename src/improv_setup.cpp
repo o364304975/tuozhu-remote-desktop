@@ -29,7 +29,7 @@ static ImprovTypes::ChipFamily detectChipFamily() {
 static String buildDeviceName() {
   uint32_t mac = (uint32_t)(ESP.getEfuseMac() & 0xFFFF);
   char buf[32];
-  snprintf(buf, sizeof(buf), "BambuHelper-%04X", mac);
+  snprintf(buf, sizeof(buf), WIFI_AP_PREFIX "%04X", mac);
   return String(buf);
 }
 
@@ -73,7 +73,7 @@ void improvSetupBegin(uint32_t windowMs) {
   String deviceName = buildDeviceName();
   improvSerial.setDeviceInfo(
       detectChipFamily(),
-      "BambuHelper",
+      FW_PRODUCT_EN,
       FW_VERSION,
       deviceName.c_str(),
       "http://{LOCAL_IPV4}/");

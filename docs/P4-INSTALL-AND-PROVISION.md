@@ -10,18 +10,19 @@ Rev3.0 样片不要自行按 Rev3.1 处理。可先按下一节读取芯片信�
 这两种构建都带实验性的云端实景功能，板型必须匹配。
 
 有 GitHub CLI 的 macOS 可用以下命令下载最新 Release；也可从
-[项目 Releases](https://github.com/kuaner/BambuHelper/releases) 手动下载同名文件与
-`SHA256SUMS.txt`。需要指定旧版时，将 `P4_TAG` 改为该 Release 的 tag。
+[项目 Releases](https://github.com/o364304975/XIYUANBambu/releases) 手动下载同名文件与
+`SHA256SUMS`。需要指定旧版时，将 `P4_TAG` 改为该 Release 的 tag。
 
 ```sh
-P4_TAG="$(gh release view --repo kuaner/BambuHelper --json tagName --jq .tagName)"
+REPO=o364304975/XIYUANBambu
+P4_TAG="$(gh release view --repo "$REPO" --json tagName --jq .tagName)"
 P4_BOARD=ws_p4_lcd_7b_rev1_camera  # 按实际芯片改为另一项
 P4_RELEASE_DIR=".cache/p4-release-guide/$P4_TAG"
-P4_IMAGE="BambuHelper-${P4_BOARD}-${P4_TAG}-Full.bin"
+P4_IMAGE="XIYUANBambu-${P4_BOARD}-${P4_TAG}-full.bin"
 mkdir -p "$P4_RELEASE_DIR"
-gh release download "$P4_TAG" --repo kuaner/BambuHelper \
-  --pattern "$P4_IMAGE" --pattern SHA256SUMS.txt --dir "$P4_RELEASE_DIR" --skip-existing
-P4_EXPECTED="$(awk -v f="$P4_IMAGE" '$2 == f || $2 == "./" f {print $1}' "$P4_RELEASE_DIR/SHA256SUMS.txt")"
+gh release download "$P4_TAG" --repo "$REPO" \
+  --pattern "$P4_IMAGE" --pattern SHA256SUMS --dir "$P4_RELEASE_DIR" --skip-existing
+P4_EXPECTED="$(awk -v f="$P4_IMAGE" '$2 == f || $2 == "./" f || $2 == "*" f {print $1}' "$P4_RELEASE_DIR/SHA256SUMS")"
 test "${#P4_EXPECTED}" -eq 64 && \
   printf '%s  %s\n' "$P4_EXPECTED" "$P4_RELEASE_DIR/$P4_IMAGE" | shasum -a 256 -c
 ```
@@ -58,7 +59,7 @@ P4_PORT=/dev/cu.替换为实际串口
   --baud 460800 write-flash 0x0 "$P4_RELEASE_DIR/$P4_IMAGE"
 ```
 
-刷后按屏幕提示配网：连接 `BambuHelper-XXXX` 热点，密码 `bambu1234`，访问
+刷后按屏幕提示配网：连接 `BambuRD-XXXX` 热点，密码 `bambu1234`，访问
 `http://192.168.4.1` 填写家庭 Wi-Fi。设备加入网络后使用屏幕显示的 IP 配置；手机或
 Mac 也应回到同一个可信局域网。实际热点状态以设备屏幕为准。
 

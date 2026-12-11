@@ -63,10 +63,9 @@ runtime, so one binary covers both frontends.
 | `server.py` | Local HTTP server: static UI plus the JSON API over `bambu_core`. |
 | `app_state.py` | Thread-safe state and the job/log plumbing the UI polls. |
 | `app_window.py` | Native window via pywebview, with the browser fallback. |
-| `webui/` | The interface. `styles.css` is a verbatim copy of `docs/styles.css`. |
+| `webui/` | The interface. `styles.css` is the shared stylesheet (originally copied from the upstream docs site). |
 
-`webui/styles.css` is copied, not edited - re-copy it from `docs/` whenever the
-flasher's styling changes. Companion-only styling lives in `webui/app.css`.
+`webui/styles.css` 是独立维护的副本，伴随工具的样式改动直接改 `webui/app.css`。
 
 ## How the pieces talk
 

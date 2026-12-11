@@ -2608,7 +2608,7 @@ static void handleSettingsImportFinish() {
     return;
   }
   if (!doc["_type"].is<const char*>() || strcmp(doc["_type"], "bambuhelper_settings") != 0) {
-    server.send(400, "application/json", "{\"status\":\"error\",\"message\":\"Not a BambuHelper settings file\"}");
+    server.send(400, "application/json", "{\"status\":\"error\",\"message\":\"Not a Bambu RD settings file\"}");
     return;
   }
 

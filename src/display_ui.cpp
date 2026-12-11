@@ -656,7 +656,7 @@ void initDisplay() {
     tft.setTextDatum(MC_DATUM);
     tft.setTextColor(CLR_GREEN, CLR_BG);
     setFont(tft, LY_F_LARGE);
-    tft.drawString("BambuHelper", sw / 2, sh / 2 + LY_SPLASH_TITLE_DY);
+    tft.drawString(FW_PRODUCT_EN, sw / 2, sh / 2 + LY_SPLASH_TITLE_DY);
     setFont(tft, LY_F_SMALL);
     tft.setTextColor(CLR_TEXT_DIM, CLR_BG);
     tft.drawString(FW_VERSION, sw / 2, sh / 2 + LY_SPLASH_VER_DY);
@@ -994,7 +994,7 @@ static void drawOtaUpdate() {
   tft.drawString("Updating", cx, cy - LY_SC(60));
   setFont(tft, LY_F_BODY);
   tft.setTextColor(CLR_TEXT_DIM, CLR_BG);
-  tft.drawString("BambuHelper firmware", cx, cy - LY_SC(36));
+  tft.drawString(FW_PRODUCT_EN " firmware", cx, cy - LY_SC(36));
 
   // Progress bar
   int pct = getOtaAutoProgress();
@@ -1248,7 +1248,7 @@ static void drawIdleNoPrinter() {
 
   tft.setTextColor(haveIp ? CLR_GREEN : CLR_TEXT_DIM, CLR_BG);
   setFont(tft, LY_F_LARGE);
-  tft.drawString("BambuHelper", cx, npTitleY);
+  tft.drawString(FW_PRODUCT_EN, cx, npTitleY);
 
   tft.setTextColor(CLR_TEXT, CLR_BG);
   setFont(tft, LY_F_BODY);

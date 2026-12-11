@@ -459,7 +459,7 @@ void portalAuthRegisterRoutes() {
 static const char LOGIN_HTML_1[] PROGMEM = R"rawliteral(<!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BambuHelper - Sign in</title>
+<title>拓竹远程桌面 - 登录</title>
 <link rel="stylesheet" href="/app.css?v=)rawliteral";
 
 static const char LOGIN_HTML_2[] PROGMEM = R"rawliteral(">
@@ -467,7 +467,7 @@ static const char LOGIN_HTML_2[] PROGMEM = R"rawliteral(">
 </head><body>
 <div style="max-width:380px;margin:12vh auto 0;padding:0 16px">
   <div class="card">
-    <div class="card-head"><div><h3>BambuHelper</h3><p id="lead"></p></div></div>
+    <div class="card-head"><div><h3>拓竹远程桌面</h3><p id="lead"></p></div></div>
     <div class="field"><label for="pin">PIN</label>
       <input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8" autofocus></div>
     <div class="field"><label for="rem">Remember this browser</label>

@@ -2102,7 +2102,7 @@ void setup() {
   pinMode(BOARD_BTN_3, INPUT_PULLUP);
 #endif
   Serial.begin(115200);
-  Serial.printf("\n=== BambuHelper %s Starting ===\n", FW_VERSION);
+  Serial.printf("\n=== Bambu RD %s Starting ===\n", FW_VERSION);
 #if defined(BOARD_IS_WS_P4_7B)
   p4WifiReportPreviousRestart();
   // Set before the first WiFi call; the radio is an ESP32-C6 SDIO slave.

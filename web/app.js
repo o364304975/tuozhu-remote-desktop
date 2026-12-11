@@ -35,7 +35,7 @@ function loadSection(id){
   }
   currentSection = id;
   var title = SECTION_LABELS[id] || id;
-  document.title = 'BambuHelper - ' + title;
+  document.title = '拓竹远程桌面 - ' + title;
   var st = document.getElementById('sectionTitle');
   if (st) st.textContent = title;
   var navs = document.querySelectorAll('.nav-item');
